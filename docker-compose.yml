@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: his_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: his
+      MYSQL_USER: his_user
+      MYSQL_PASSWORD: his_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./config/db_config.yaml:/app/config/db_config.yaml:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 医保对账应用
+  reconciler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: insurance_reconciler
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_TYPE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: his_user
+      DB_PASSWORD: his_password
+      DB_DATABASE: his
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    command: python -m insurance_edge_reconciler reconcile --db-type mysql --rules config/rules_sample.json --alert file_logger --verbose
+
+  # 定时任务调度器
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reconciler_scheduler
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_TYPE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: his_user
+      DB_PASSWORD: his_password
+      DB_DATABASE: his
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    command: >
+      python -c "
+      from src.scheduler import create_scheduler;
+      from src.engine import ReconciliationEngine;
+      from src.adapter import create_adapter;
+      from src.alerter import create_alerter;
+      from src.config_loader import ConfigLoader;
+      import time
+
+      config = ConfigLoader();
+      engine = ReconciliationEngine(create_adapter('mysql', config.get_database_config('mysql')));
+      alerters = [create_alerter('file_logger', config.load_alerter_config().get('file_logger', {}))];
+      scheduler = create_scheduler(engine, alerters);
+      scheduler.add_daily_task(hour=2, minute=0);
+      scheduler.start();
+      print('定时对账服务已启动');
+      time.sleep(86400);
+      "
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

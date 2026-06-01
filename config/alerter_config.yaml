@@ -1,0 +1,55 @@
+# 告警配置示例
+# 文件路径: config/alerter_config.yaml
+
+# 文件日志告警器
+file_logger:
+  enabled: true
+  file_path: "logs/reconciliation.log"
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# 控制台告警器
+stdout_logger:
+  enabled: true
+  level: "INFO"
+  colorize: true
+
+# 邮件告警器
+email:
+  enabled: false
+  smtp_host: "smtp.example.com"
+  smtp_port: 465
+  smtp_ssl: true
+  smtp_user: "alarm@example.com"
+  smtp_password: "your_password_here"
+  from_addr: "alarm@example.com"
+  to_addrs:
+    - "his-admin@example.com"
+    - "insurance@example.com"
+  subject_prefix: "[医保对账告警]"
+  # 告警阈值：超过此数量差异时发送邮件
+  threshold_count: 10
+
+# Webhook告警器
+webhook:
+  enabled: false
+  url: "http://your-webhook-endpoint.com/api/alert"
+  method: "POST"
+  headers:
+    Content-Type: "application/json"
+    Authorization: "Bearer your_token_here"
+  timeout: 10
+  # 告警阈值
+  threshold_count: 5
+
+# SYSLOG告警器
+syslog:
+  enabled: false
+  host: "syslog.example.com"
+  port: 514
+  protocol: "UDP"
+  facility: "local0"
+  # 告警阈值
+  threshold_count: 20

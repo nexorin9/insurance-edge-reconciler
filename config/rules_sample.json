@@ -1,0 +1,164 @@
+{
+  "name": "医保三大目录示例规则",
+  "version": "1.0.0",
+  "description": "包含药品、诊疗、服务三大目录的示例规则，用于演示对账功能",
+  "created_at": "2024-01-01T00:00:00",
+  "updated_at": "2024-01-01T00:00:00",
+  "rules": [
+    {
+      "rule_id": "R001",
+      "item_code": "001001",
+      "item_name": "阿莫西林胶囊",
+      "category": "药品",
+      "unit_price": 5.50,
+      "is_authorised": true,
+      "priority": 1,
+      "usage_limit": {
+        "condition_code": "UL001",
+        "condition_name": "抗生素使用限制",
+        "description": "需提供细菌感染诊断",
+        "max_quantity": 100,
+        "max_amount": 550.00,
+        "requires_diagnosis": true,
+        "diagnosis_codes": ["A49", "J06", "J18", "K29"]
+      },
+      "remarks": "限二级以上医院使用"
+    },
+    {
+      "rule_id": "R002",
+      "item_code": "001002",
+      "item_name": "头孢克肟分散片",
+      "category": "药品",
+      "unit_price": 12.80,
+      "is_authorised": true,
+      "priority": 1,
+      "usage_limit": {
+        "condition_code": "UL001",
+        "condition_name": "抗生素使用限制",
+        "description": "需提供细菌感染诊断",
+        "max_quantity": 50,
+        "max_amount": 640.00,
+        "requires_diagnosis": true,
+        "diagnosis_codes": ["A49", "J06", "J18", "K29", "N39"]
+      },
+      "remarks": "限二级以上医院使用"
+    },
+    {
+      "rule_id": "R003",
+      "item_code": "002001",
+      "item_name": "腹部B超检查",
+      "category": "诊疗",
+      "unit_price": 120.00,
+      "is_authorised": true,
+      "priority": 1,
+      "remarks": "常规检查项目"
+    },
+    {
+      "rule_id": "R004",
+      "item_code": "002002",
+      "item_name": "血常规检验",
+      "category": "诊疗",
+      "unit_price": 25.00,
+      "is_authorised": true,
+      "priority": 1,
+      "remarks": "常规检验项目"
+    },
+    {
+      "rule_id": "R005",
+      "item_code": "002003",
+      "item_name": "CT头部扫描",
+      "category": "诊疗",
+      "unit_price": 350.00,
+      "is_authorised": true,
+      "priority": 2,
+      "usage_limit": {
+        "condition_code": "UL002",
+        "condition_name": "检查适应症",
+        "description": "需提供头痛、头晕等适应症状",
+        "requires_diagnosis": true,
+        "diagnosis_codes": ["R51", "R42", "G44", "G43"]
+      },
+      "remarks": "需副主任医师以上开具"
+    },
+    {
+      "rule_id": "R006",
+      "item_code": "002004",
+      "item_name": "心电图检查(十二导联)",
+      "category": "诊疗",
+      "unit_price": 45.00,
+      "is_authorised": true,
+      "priority": 1,
+      "remarks": "常规心电图检查"
+    },
+    {
+      "rule_id": "R007",
+      "item_code": "003001",
+      "item_name": "普通病房床位费",
+      "category": "服务",
+      "unit_price": 40.00,
+      "is_authorised": true,
+      "priority": 1,
+      "usage_limit": {
+        "condition_code": "UL003",
+        "condition_name": "床位费限价",
+        "description": "三级医院普通病房限价40元/日",
+        "max_amount": 40.00
+      },
+      "remarks": "按实际住院天数计算"
+    },
+    {
+      "rule_id": "R008",
+      "item_code": "003002",
+      "item_name": "一级护理",
+      "category": "服务",
+      "unit_price": 60.00,
+      "is_authorised": true,
+      "priority": 1,
+      "usage_limit": {
+        "condition_code": "UL004",
+        "condition_name": "护理级别限制",
+        "description": "一级护理需满足重症或术后条件",
+        "requires_diagnosis": true,
+        "diagnosis_codes": ["Z98", "Z96", "Z99"]
+      },
+      "remarks": "需护士长审批"
+    },
+    {
+      "rule_id": "R009",
+      "item_code": "003003",
+      "item_name": "静脉输液",
+      "category": "服务",
+      "unit_price": 8.00,
+      "is_authorised": true,
+      "priority": 1,
+      "remarks": "含注射器、输液器等材料"
+    },
+    {
+      "rule_id": "R010",
+      "item_code": "004001",
+      "item_name": "一次性输液器",
+      "category": "医用材料",
+      "unit_price": 3.50,
+      "is_authorised": true,
+      "priority": 1,
+      "remarks": "基本材料"
+    },
+    {
+      "rule_id": "R011",
+      "item_code": "004002",
+      "item_name": "心脏支架",
+      "category": "医用材料",
+      "unit_price": 8000.00,
+      "is_authorised": true,
+      "priority": 3,
+      "usage_limit": {
+        "condition_code": "UL005",
+        "condition_name": "高值耗材审批",
+        "description": "需科室主任和医务处审批",
+        "requires_diagnosis": true,
+        "diagnosis_codes": ["I21", "I25", "I20"]
+      },
+      "remarks": "国产支架限价8000元"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# 数据库配置示例
+# 文件路径: config/db_config.yaml
+
+# MySQL配置示例
+mysql:
+  host: "localhost"
+  port: 3306
+  user: "his_user"
+  password: "your_password_here"
+  database: "his"
+  charset: "utf8mb4"
+  settlement_table: "his_settlements"
+  insurance_table: "insurance_returns"
+  field_mapping:
+    record_id: "settlement_id"
+    patient_id: "patient_id"
+    patient_name: "patient_name"
+    visit_id: "visit_id"
+    item_code: "item_code"
+    item_name: "item_name"
+    category: "category"
+    quantity: "quantity"
+    unit_price: "unit_price"
+    total_amount: "total_amount"
+    billing_time: "billing_time"
+    operator: "operator"
+    department: "department"
+
+# PostgreSQL配置示例
+postgresql:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "your_password_here"
+  database: "his"
+  options: "-c search_path=public"
+  settlement_table: "his_settlements"
+  insurance_table: "insurance_returns"
+
+# SQL Server配置示例
+sqlserver:
+  host: "localhost"
+  port: 1433
+  user: "sa"
+  password: "your_password_here"
+  database: "his"
+  settlement_table: "his_settlements"
+  insurance_table: "insurance_returns"
+
+# SQLite本地缓存配置
+sqlite:
+  db_path: "data/reconciler_cache.db"

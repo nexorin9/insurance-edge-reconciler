@@ -1,0 +1,49 @@
+# Environment and virtualenv
+.env
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+data/*.csv
+logs/*.log
+*.tmp
+*.temp
+*.cache
+score.json
+
+# Node (if any)
+node_modules/
+
+# Rust/Cargo
+target/
+
+# Next.js
+.next/
+.nuxt/
